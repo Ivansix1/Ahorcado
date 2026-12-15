@@ -25,6 +25,8 @@ public class Ahorcado {
     private String palabraSecreta;
     private char[] palabraOculta;
     private Set<Character> letrasUsadas;
+    private int fallos = 0;
+    private static final int MAX_FALLOS = 6;
 
     public Ahorcado() {
         palabraSecreta = seleccionarPalabra();
@@ -58,12 +60,33 @@ public class Ahorcado {
         return acierto;
     }
 
+    private void mostrarAhorcado() {
+        System.out.println(" +---+");
+        System.out.println(" |   |");
+        System.out.println(" |   " + (fallos >= 1 ? "O" : ""));
+
+        System.out.println(" |  "
+            + (fallos >= 3 ? "/" : " ")
+            + (fallos >= 2 ? "|" : " ")
+            + (fallos >= 4 ? "\\" : ""));
+
+        System.out.println(" |  "
+            + (fallos >= 5 ? "/" : " ")
+            + " "
+            + (fallos >= 6 ? "\\" : ""));
+
+        System.out.println(" |");
+        System.out.println("=======");
+        System.out.println("Fallos: " + fallos + "/" + MAX_FALLOS);
+    }
+    
     public void jugar() {
         Scanner teclado = new Scanner(System.in);
 
         System.out.println("=== JUEGO DEL AHORCADO ===");
 
-        while (true) {
+        while (fallos < MAX_FALLOS) {
+            mostrarAhorcado();
             mostrarPalabra();
             System.out.print("Introduce una letra (0 para salir): ");
 
@@ -88,6 +111,7 @@ public class Ahorcado {
             if (comprobarLetra(letra)) {
                 System.out.println("Correcto!");
             } else {
+                fallos++;
                 System.out.println("Letra incorrecta.");
             }
         }
