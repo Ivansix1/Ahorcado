@@ -80,21 +80,24 @@ public class Ahorcado {
         System.out.println("Fallos: " + fallos + "/" + MAX_FALLOS);
     }
     
+    private boolean haGanado() {
+        return palabraSecreta.equals(new String(palabraOculta));
+    }
+    
     public void jugar() {
         Scanner teclado = new Scanner(System.in);
 
         System.out.println("=== JUEGO DEL AHORCADO ===");
 
-        while (fallos < MAX_FALLOS) {
+        while (fallos < MAX_FALLOS && !haGanado()) {
+
             mostrarAhorcado();
             mostrarPalabra();
-            System.out.print("Introduce una letra (0 para salir): ");
+
+            System.out.println("Letras utilizadas: " + letrasUsadas);
+            System.out.print("Introduce una letra: ");
 
             String entrada = teclado.nextLine().trim().toUpperCase();
-
-            if (entrada.equals("0")) {
-                break;
-            }
 
             if (!entrada.matches("[A-Z]")) {
                 System.out.println("Introduce una letra valida.");
@@ -114,6 +117,20 @@ public class Ahorcado {
                 fallos++;
                 System.out.println("Letra incorrecta.");
             }
+
+            System.out.println();
         }
+
+        mostrarAhorcado();
+        mostrarPalabra();
+
+        if (haGanado()) {
+            System.out.println("Enhorabuena! Has ganado.");
+        } else {
+            System.out.println("Has perdido.");
+        }
+
+        System.out.println("La palabra era: " + palabraSecreta);
+        teclado.close();
     }
 }
