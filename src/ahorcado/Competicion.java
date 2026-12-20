@@ -10,6 +10,9 @@ package ahorcado;
  */
 public class Competicion {
 
+    private static final int MAX_PARTIDAS = 5;
+    private static final int VICTORIAS_NECESARIAS = 3;
+
     private String solicitarPalabra() {
 
         while (true) {
@@ -36,19 +39,24 @@ public class Competicion {
             return;
         }
 
+        int[] puntos = {0, 0};
+
         System.out.println("=== COMPETICION ===");
 
-        for (int ronda = 1; ronda <= 2; ronda++) {
+        for (int ronda = 1;
+             ronda <= MAX_PARTIDAS
+             && puntos[0] < VICTORIAS_NECESARIAS
+             && puntos[1] < VICTORIAS_NECESARIAS;
+             ronda++) {
 
-            String proponente = ronda % 2 == 1
-                    ? "Jugador 1" : "Jugador 2";
-
-            String adivinador = ronda % 2 == 1
-                    ? "Jugador 2" : "Jugador 1";
+            int proponente = (ronda - 1) % 2;
+            int adivinador = 1 - proponente;
 
             System.out.println("\nPartida " + ronda);
-            System.out.println(proponente + " propone la palabra.");
-            System.out.println(adivinador + " debe adivinarla.");
+            System.out.println("Jugador " + (proponente + 1)
+                    + " propone la palabra.");
+            System.out.println("Jugador " + (adivinador + 1)
+                    + " debe adivinarla.");
 
             String palabra = solicitarPalabra();
 
@@ -63,6 +71,14 @@ public class Competicion {
             if (resultado == null) {
                 return;
             }
+
+            if (resultado) {
+                puntos[adivinador]++;
+            } else {
+                puntos[proponente]++;
+            }
         }
+
+        System.out.println("Competicion finalizada.");
     }
 }
