@@ -6,7 +6,6 @@ package ahorcado;
 
 import java.util.Random;
 import java.util.Arrays;
-import java.util.Scanner;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -29,13 +28,17 @@ public class Ahorcado {
     private static final int MAX_FALLOS = 6;
 
     public Ahorcado() {
-        palabraSecreta = seleccionarPalabra();
+        this(seleccionarPalabra());
+    }
+
+    public Ahorcado(String palabra) {
+        palabraSecreta = palabra;
         palabraOculta = new char[palabraSecreta.length()];
         Arrays.fill(palabraOculta, '-');
         letrasUsadas = new HashSet<>();
     }
-
-    private String seleccionarPalabra() {
+    
+    private static String seleccionarPalabra() {
         Random random = new Random();
         return PALABRAS[random.nextInt(PALABRAS.length)];
     }
@@ -84,9 +87,7 @@ public class Ahorcado {
         return palabraSecreta.equals(new String(palabraOculta));
     }
     
-    public void jugar() {
-        Scanner teclado = new Scanner(System.in);
-
+    public Boolean jugar() {
         System.out.println("=== JUEGO DEL AHORCADO ===");
 
         while (fallos < MAX_FALLOS && !haGanado()) {
@@ -96,8 +97,15 @@ public class Ahorcado {
 
             System.out.println("Letras utilizadas: " + letrasUsadas);
             System.out.print("Introduce una letra: ");
+            
+            String entrada = Main.leerLinea();
 
-            String entrada = teclado.nextLine().trim().toUpperCase();
+            if (entrada == null) {
+                System.out.println("Partida cancelada.");
+                return null;
+            }
+
+            entrada = entrada.trim().toUpperCase();
 
             if (!entrada.matches("[A-Z]")) {
                 System.out.println("Introduce una letra valida.");
@@ -131,6 +139,6 @@ public class Ahorcado {
         }
 
         System.out.println("La palabra era: " + palabraSecreta);
-        teclado.close();
+        return haGanado();
     }
 }
