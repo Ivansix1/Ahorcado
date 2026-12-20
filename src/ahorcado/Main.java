@@ -25,6 +25,25 @@ public class Main {
 
         return TECLADO.hasNextLine() ? TECLADO.nextLine() : null;
     }
+    
+    public static String leerPalabraSecreta() {
+
+        if (CONSOLA == null) {
+            return null;
+        }
+
+        char[] entrada = CONSOLA.readPassword("Introduce la palabra secreta: ");
+
+        if (entrada == null) {
+            return null;
+        }
+
+        String palabra = new String(entrada).trim().toUpperCase(java.util.Locale.ROOT);
+
+        java.util.Arrays.fill(entrada, '\0');
+
+        return palabra;
+    }
 
     public static void main(String[] args) {
 
@@ -48,7 +67,8 @@ public class Main {
                     return;
 
                 case "2":
-                    System.out.println("Modo competicion seleccionado.");
+                    Competicion competicion = new Competicion();
+                    competicion.jugar();
                     return;
 
                 case "0":

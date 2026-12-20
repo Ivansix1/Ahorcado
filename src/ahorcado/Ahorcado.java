@@ -28,13 +28,17 @@ public class Ahorcado {
     private static final int MAX_FALLOS = 6;
 
     public Ahorcado() {
-        palabraSecreta = seleccionarPalabra();
+        this(seleccionarPalabra());
+    }
+
+    public Ahorcado(String palabra) {
+        palabraSecreta = palabra;
         palabraOculta = new char[palabraSecreta.length()];
         Arrays.fill(palabraOculta, '-');
         letrasUsadas = new HashSet<>();
     }
-
-    private String seleccionarPalabra() {
+    
+    private static String seleccionarPalabra() {
         Random random = new Random();
         return PALABRAS[random.nextInt(PALABRAS.length)];
     }
@@ -83,7 +87,7 @@ public class Ahorcado {
         return palabraSecreta.equals(new String(palabraOculta));
     }
     
-    public void jugar() {
+    public Boolean jugar() {
         System.out.println("=== JUEGO DEL AHORCADO ===");
 
         while (fallos < MAX_FALLOS && !haGanado()) {
@@ -98,7 +102,7 @@ public class Ahorcado {
 
             if (entrada == null) {
                 System.out.println("Partida cancelada.");
-                return;
+                return null;
             }
 
             entrada = entrada.trim().toUpperCase();
@@ -135,5 +139,6 @@ public class Ahorcado {
         }
 
         System.out.println("La palabra era: " + palabraSecreta);
+        return haGanado();
     }
 }
