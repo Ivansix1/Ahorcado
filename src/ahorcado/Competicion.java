@@ -72,13 +72,23 @@ public class Competicion {
                 return;
             }
 
-            if (resultado) {
-                puntos[adivinador]++;
-            } else {
-                puntos[proponente]++;
-            }
+            int ganadorRonda = resultado ? adivinador : proponente;
+
+            puntos[ganadorRonda]++;
+
+            System.out.println("\nGanador de la partida: Jugador "+ (ganadorRonda + 1));
+
+            System.out.println("=== MARCADOR ===");
+            System.out.println("Jugador 1: " + puntos[0]);
+            System.out.println("Jugador 2: " + puntos[1]);
         }
 
-        System.out.println("Competicion finalizada.");
+        int ganador = puntos[0] > puntos[1] ? 1 : 2;
+
+        System.out.println("\n=== COMPETICION FINALIZADA ===");
+        System.out.println("Resultado final:");
+        System.out.println("Jugador 1: " + puntos[0]);
+        System.out.println("Jugador 2: " + puntos[1]);
+        System.out.println("Enhorabuena! El ganador es el Jugador "+ ganador);
     }
 }
